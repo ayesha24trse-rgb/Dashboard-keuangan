@@ -1,11 +1,10 @@
 {
-  "name": "Catatan Keuangan Gorengan",
+  "name": "Catatan Keuangan Usaha Gorengan",
   "short_name": "Kas Gorengan",
-  "start_url": "/Dashboard-keuangan/index.html",
-  "scope": "/Dashboard-keuangan/",
+  "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#F8F4EF",
-  "theme_color": "#B96D79",
+  "background_color": "#FFFDF7",
+  "theme_color": "#C81E1E",
   "icons": [
     {
       "src": "icon.svg",
