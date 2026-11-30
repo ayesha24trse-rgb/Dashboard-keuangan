@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Catatan Keuangan Usaha Gorengan</title>
 
-<!-- Pengaturan PWA agar bisa di-install di HP -->
+<!-- Pengaturan PWA -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#B96D79">
+<meta name="theme-color" content="#C81E1E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kas Gorengan">
@@ -21,22 +21,27 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
 <style>
 :root{
-  --bg-page:#F8F4EF;
-  --bg-card:#FFFDFB;
-  --bg-subtle:#F1EAE2;
-  --border-soft:#E6DDD4;
-  --text-primary:#3C3032;
-  --text-secondary:#6F5E61;
-  --text-muted:#9B8B8E;
-  --pink-main:#B96D79;
-  --pink-hover:#9E5460;
-  --pink-soft:#F6EAEB;
-  --pink-border:#E4C8CC;
-  --cream-accent:#D8C6B8;
-  --taupe-dark:#7D685D;
-  --danger:#B84A4A;
-  --shadow-sm:0 2px 12px rgba(60,48,50,.04);
-  --shadow-md:0 10px 28px rgba(185,109,121,.08);
+  --bg-page:#FFFDF7;
+  --bg-card:#FFFFFF;
+  --bg-subtle:#FEF6E4;
+  --border-soft:#F3DFC1;
+  --text-primary:#2B1616;
+  --text-secondary:#684646;
+  --text-muted:#997676;
+  --red-main:#C81E1E;
+  --red-hover:#9B1C1C;
+  --red-soft:#FEF2F2;
+  --red-border:#FECACA;
+  --yellow-main:#F59E0B;
+  --yellow-bright:#FBBF24;
+  --yellow-soft:#FFFBEB;
+  --yellow-border:#FDE68A;
+  --yellow-dark:#B45309;
+  --danger:#B91C1C;
+  --danger-bg:#FEE2E2;
+  --success:#15803D;
+  --shadow-sm:0 2px 12px rgba(153,27,27,.05);
+  --shadow-md:0 10px 28px rgba(200,30,30,.10);
   --radius-lg:20px;
   --radius-md:14px;
   --radius-sm:10px;
@@ -45,17 +50,17 @@
 [hidden]{display:none!important}
 body{
   font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-  background:linear-gradient(180deg,#F5E9EA 0%,#F8F4EF 300px);
+  background:linear-gradient(180deg,#FEE2E2 0%,#FEF3C7 160px,#FFFDF7 340px);
   color:var(--text-primary);
   line-height:1.6;
   font-size:16px;
   padding-bottom:64px;
 }
-.container{max-width:1120px;margin:0 auto;padding:0 20px}
+.container{max-width:1160px;margin:0 auto;padding:0 20px}
 .topbar{
-  background:rgba(255,253,251,.93);
+  background:rgba(255,255,255,.95);
   backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border-soft);
+  border-bottom:2px solid var(--yellow-border);
   padding:18px 0;
   position:sticky;
   top:0;
@@ -67,8 +72,8 @@ body{
   width:48px;
   height:48px;
   border-radius:15px;
-  background:linear-gradient(135deg,#C87F8A 0%,#A95E6A 100%);
-  color:#FFFDFB;
+  background:linear-gradient(135deg,#DC2626 0%,#F59E0B 100%);
+  color:#FFFFFF;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -76,9 +81,9 @@ body{
   font-size:20px;
   letter-spacing:-.5px;
   flex-shrink:0;
-  box-shadow:0 4px 14px rgba(185,109,121,.22);
+  box-shadow:0 4px 14px rgba(220,38,38,.28);
 }
-.brand-text h1{font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--text-primary)}
+.brand-text h1{font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--red-hover)}
 .brand-text p{font-size:14px;color:var(--text-secondary)}
 .topbar-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{
@@ -91,39 +96,39 @@ body{
   font-weight:600;
   padding:10px 16px;
   border-radius:var(--radius-sm);
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--border-soft);
   background:var(--bg-card);
   color:var(--text-primary);
   cursor:pointer;
   transition:all .18s ease;
 }
-.btn:hover{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-hover)}
+.btn:hover{background:var(--yellow-soft);border-color:var(--yellow-main);color:var(--red-hover)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{
-  background:linear-gradient(135deg,#C37682 0%,#AA5D69 100%);
-  color:#FFFDFB;
-  border-color:var(--pink-main);
-  box-shadow:0 4px 12px rgba(185,109,121,.2);
+  background:linear-gradient(135deg,#DC2626 0%,#B91C1C 100%);
+  color:#FFFFFF;
+  border-color:var(--red-main);
+  box-shadow:0 4px 12px rgba(200,30,30,.24);
 }
 .btn-primary:hover{
-  background:linear-gradient(135deg,#B0636F 0%,#954B57 100%);
-  border-color:var(--pink-hover);
-  color:#FFFDFB;
+  background:linear-gradient(135deg,#B91C1C 0%,#991B1B 100%);
+  border-color:var(--red-hover);
+  color:#FEF08A;
 }
 .section{margin-top:26px}
-.section-title{font-size:17.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.section-title{font-size:17.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--red-hover)}
 .section-subtitle{
   font-size:13.5px;
-  font-weight:600;
-  color:var(--pink-hover);
-  background:var(--pink-soft);
+  font-weight:700;
+  color:var(--yellow-dark);
+  background:var(--yellow-soft);
   padding:4px 14px;
   border-radius:999px;
-  border:1px solid var(--pink-border);
+  border:1px solid var(--yellow-main);
 }
 .quick-entry-card{
   background:var(--bg-card);
-  border:1px solid var(--pink-border);
+  border:1.5px solid var(--yellow-border);
   border-radius:var(--radius-lg);
   padding:24px;
   box-shadow:var(--shadow-md);
@@ -135,18 +140,19 @@ body{
   position:absolute;
   top:0;
   left:0;
-  width:6px;
+  width:7px;
   height:100%;
-  background:linear-gradient(180deg,#C87F8A 0%,#D8C6B8 100%);
+  background:linear-gradient(180deg,#DC2626 0%,#F59E0B 100%);
 }
-.entry-grid{display:grid;grid-template-columns:1.1fr 1.4fr 1.3fr auto;gap:18px;align-items:end;margin-top:14px}
-.field-group label{display:block;font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.entry-grid{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.2fr;gap:16px;align-items:end;margin-top:14px}
+.entry-bottom-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.field-group label{display:block;font-size:13.5px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
 .input-control{
   width:100%;
-  height:48px;
+  height:46px;
   padding:0 14px;
   font-family:inherit;
-  font-size:16px;
+  font-size:15.5px;
   font-weight:600;
   color:var(--text-primary);
   background:var(--bg-page);
@@ -154,37 +160,50 @@ body{
   border-radius:var(--radius-sm);
   transition:border-color .15s ease;
 }
-.input-control:focus{outline:none;border-color:var(--pink-main);background:#FFFDFB}
-.stepper-wrap{display:flex;align-items:center;gap:8px}
+.input-control:focus{outline:none;border-color:var(--red-main);background:#FFFFFF;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.stepper-wrap{display:flex;align-items:center;gap:6px}
 .btn-step{
-  height:48px;
-  min-width:54px;
-  padding:0 12px;
+  height:46px;
+  min-width:46px;
+  padding:0 8px;
   border-radius:var(--radius-sm);
-  border:1.5px solid var(--border-soft);
-  background:var(--bg-subtle);
-  color:var(--text-primary);
+  border:1.5px solid var(--yellow-border);
+  background:var(--yellow-soft);
+  color:var(--yellow-dark);
   font-family:inherit;
-  font-size:15px;
+  font-size:14px;
   font-weight:700;
   cursor:pointer;
   transition:all .15s;
 }
-.btn-step:hover{background:var(--pink-soft);border-color:var(--pink-border);color:var(--pink-hover)}
+.btn-step:hover{background:var(--yellow-bright);border-color:var(--yellow-main);color:var(--red-hover)}
+.preview-group{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .live-preview-box{
-  background:var(--pink-soft);
-  border:1px solid var(--pink-border);
+  background:var(--red-soft);
+  border:1.5px solid var(--red-border);
   border-radius:var(--radius-sm);
-  padding:10px 16px;
-  height:48px;
+  padding:8px 14px;
+  height:46px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
-  gap:12px;
+  gap:10px;
 }
-.live-preview-box span{font-size:14px;color:var(--pink-hover);font-weight:600}
-.live-preview-box strong{font-size:18px;color:var(--pink-hover);font-weight:800}
-.btn-save-large{height:48px;padding:0 24px;font-size:15px;font-weight:700;border-radius:var(--radius-sm)}
+.live-preview-box span{font-size:13.5px;color:var(--red-hover);font-weight:600}
+.live-preview-box strong{font-size:16.5px;color:var(--red-main);font-weight:800}
+.sisa-box{
+  background:var(--yellow-soft);
+  border:1.5px solid var(--yellow-border);
+  border-radius:var(--radius-sm);
+  padding:8px 14px;
+  height:46px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--yellow-dark);
+}
+.btn-save-large{height:46px;padding:0 24px;font-size:15px;font-weight:700;border-radius:var(--radius-sm)}
 .settings-bar{
   margin-top:16px;
   padding-top:14px;
@@ -199,17 +218,65 @@ body{
 }
 .inline-setting{display:inline-flex;align-items:center;gap:8px}
 .inline-setting input{
-  width:115px;
+  width:110px;
   height:36px;
   padding:0 10px;
   font-family:inherit;
   font-size:14px;
   font-weight:700;
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--yellow-border);
   border-radius:8px;
-  background:var(--bg-page);
+  background:var(--yellow-soft);
   color:var(--text-primary);
 }
+
+/* Kelola Titik / Warung */
+.titik-bar{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px dashed var(--border-soft);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.titik-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.titik-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--yellow-soft);
+  border:1px solid var(--yellow-main);
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--yellow-dark);
+}
+.titik-chip button{
+  background:none;
+  border:none;
+  color:var(--red-main);
+  font-weight:800;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.titik-chip button:hover{color:var(--red-hover)}
+.add-titik-form{display:flex;gap:6px;align-items:center}
+.add-titik-form input{
+  height:34px;
+  padding:0 10px;
+  border:1.5px solid var(--border-soft);
+  border-radius:8px;
+  font-family:inherit;
+  font-size:13.5px;
+  background:var(--bg-page);
+  width:185px;
+}
+
+/* Filter Bulan, Titik & Hari */
 .filter-bar{
   display:flex;
   flex-wrap:wrap;
@@ -219,14 +286,14 @@ body{
   background:var(--bg-card);
   padding:14px 18px;
   border-radius:var(--radius-md);
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--yellow-border);
   box-shadow:var(--shadow-sm);
 }
 .pill-group{display:flex;flex-wrap:wrap;gap:8px}
 .pill-btn{
   padding:8px 16px;
   border-radius:999px;
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--border-soft);
   background:var(--bg-page);
   color:var(--text-secondary);
   font-family:inherit;
@@ -235,29 +302,32 @@ body{
   cursor:pointer;
   transition:all .15s ease;
 }
-.pill-btn:hover{border-color:var(--pink-main);color:var(--pink-hover)}
+.pill-btn:hover{border-color:var(--red-main);color:var(--red-main)}
 .pill-btn.active{
-  background:var(--pink-main);
-  color:#FFFDFB;
-  border-color:var(--pink-main);
-  box-shadow:0 3px 10px rgba(185,109,121,.22);
+  background:var(--red-main);
+  color:#FEF08A;
+  border-color:var(--red-main);
+  box-shadow:0 3px 10px rgba(200,30,30,.24);
 }
+.filter-selects{display:flex;flex-wrap:wrap;gap:8px}
 .day-select{
   height:38px;
   padding:0 14px;
   border-radius:999px;
-  border:1px solid var(--border-soft);
-  background:var(--bg-subtle);
+  border:1.5px solid var(--yellow-main);
+  background:var(--yellow-soft);
   font-family:inherit;
   font-size:14px;
-  font-weight:600;
-  color:var(--text-primary);
+  font-weight:700;
+  color:var(--red-hover);
   cursor:pointer;
 }
+
+/* Kartu KPI */
 .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .kpi-card{
   background:var(--bg-card);
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--border-soft);
   border-radius:var(--radius-lg);
   padding:20px 22px;
   box-shadow:var(--shadow-sm);
@@ -266,28 +336,31 @@ body{
   justify-content:space-between;
 }
 .kpi-card.highlight{
-  background:linear-gradient(145deg,#B96D79 0%,#9E5460 100%);
-  color:#FFFDFB;
-  border:none;
-  box-shadow:0 10px 24px rgba(185,109,121,.22);
+  background:linear-gradient(145deg,#DC2626 0%,#991B1B 100%);
+  color:#FFFFFF;
+  border:2px solid var(--yellow-bright);
+  box-shadow:0 10px 24px rgba(200,30,30,.25);
 }
 .kpi-label{font-size:14px;font-weight:600;color:var(--text-secondary);margin-bottom:8px}
-.kpi-card.highlight .kpi-label{color:#F8E6E8}
-.kpi-value{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-bottom:8px;color:var(--text-primary)}
-.kpi-card.highlight .kpi-value{color:#FFFDFB}
-.kpi-card:nth-child(2) .kpi-value{color:var(--pink-hover)}
-.kpi-card:nth-child(4) .kpi-value{color:var(--taupe-dark)}
+.kpi-card.highlight .kpi-label{color:#FEF08A}
+.kpi-value{font-size:25px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-bottom:8px;color:var(--text-primary)}
+.kpi-card.highlight .kpi-value{color:#FFFFFF}
+.kpi-card:nth-child(2) .kpi-value{color:var(--red-main)}
+.kpi-card:nth-child(3) .kpi-value{color:var(--yellow-dark)}
+.kpi-card:nth-child(4) .kpi-value{color:var(--red-hover)}
 .kpi-note{font-size:13px;color:var(--text-muted);font-weight:500}
-.kpi-card.highlight .kpi-note{color:#F2D5D9}
-.charts-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
-.card-box{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
+.kpi-card.highlight .kpi-note{color:#FDE68A}
+
+/* Grafik & Rekap Per Titik */
+.charts-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.card-box{background:var(--bg-card);border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);padding:22px;box-shadow:var(--shadow-sm)}
 .card-header{margin-bottom:16px}
-.card-header h3{font-size:17px;font-weight:700;color:var(--text-primary)}
+.card-header h3{font-size:17px;font-weight:700;color:var(--red-hover)}
 .card-header p{font-size:13.5px;color:var(--text-secondary);margin-top:2px}
 .chart-wrapper{position:relative;height:270px;width:100%}
 .insight-strip{
-  background:linear-gradient(90deg,#F6EAEB 0%,#F1EAE2 100%);
-  border:1px solid var(--pink-border);
+  background:linear-gradient(90deg,#FEF2F2 0%,#FFFBEB 100%);
+  border:1.5px solid var(--yellow-main);
   border-radius:var(--radius-md);
   padding:16px 20px;
   display:flex;
@@ -298,70 +371,86 @@ body{
   font-size:14.5px;
   color:var(--text-primary);
 }
-.insight-strip strong{font-weight:700;color:var(--pink-hover)}
+.insight-strip strong{font-weight:800;color:var(--red-main)}
+
+/* Tabel */
 .table-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .search-input{
   height:42px;
   padding:0 14px;
-  border:1px solid var(--border-soft);
+  border:1.5px solid var(--border-soft);
   border-radius:var(--radius-sm);
   font-family:inherit;
   font-size:14px;
   background:var(--bg-page);
   color:var(--text-primary);
-  min-width:250px;
+  min-width:260px;
 }
-.search-input:focus{outline:none;border-color:var(--pink-main);background:#FFFDFB}
+.search-input:focus{outline:none;border-color:var(--red-main);background:#FFFFFF}
 .table-responsive{overflow-x:auto}
 table{width:100%;border-collapse:collapse;text-align:left}
 th{
-  font-size:13px;
+  font-size:12.5px;
   font-weight:700;
-  color:var(--pink-hover);
+  color:#FEF08A;
   text-transform:uppercase;
   letter-spacing:.4px;
-  padding:13px 14px;
-  border-bottom:2px solid var(--pink-border);
-  background:var(--pink-soft);
+  padding:12px 12px;
+  border-bottom:2px solid var(--yellow-main);
+  background:var(--red-main);
+  white-space:nowrap;
 }
-td{padding:14px;border-bottom:1px solid var(--border-soft);font-size:15px}
-tr:hover td{background:#FAF5F0}
-.badge-day{
+td{padding:13px 12px;border-bottom:1px solid var(--border-soft);font-size:14.5px;white-space:nowrap}
+tr:hover td{background:var(--yellow-soft)}
+.badge-titik{
   display:inline-block;
   padding:4px 10px;
   border-radius:8px;
   font-size:13px;
-  font-weight:600;
-  background:var(--bg-subtle);
-  color:var(--text-secondary);
+  font-weight:700;
+  background:var(--yellow-soft);
+  color:var(--red-hover);
+  border:1px solid var(--yellow-main);
 }
-.text-profit{color:var(--pink-hover);font-weight:700}
+.badge-sisa{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:6px;
+  font-size:12.5px;
+  font-weight:700;
+  background:var(--bg-subtle);
+  color:var(--yellow-dark);
+}
+.badge-sisa.banyak{background:var(--danger-bg);color:var(--danger)}
+.text-profit{color:var(--success);font-weight:700}
+.text-loss{color:var(--danger);font-weight:700}
 .action-btns{display:flex;gap:6px}
 .btn-mini{
-  padding:6px 12px;
+  padding:6px 11px;
   font-size:13px;
   font-weight:600;
   border-radius:8px;
-  border:1px solid var(--border-soft);
-  background:#FFFDFB;
+  border:1.5px solid var(--border-soft);
+  background:#FFFFFF;
   color:var(--text-primary);
   cursor:pointer;
   font-family:inherit;
 }
-.btn-mini.edit:hover{background:var(--bg-subtle);border-color:var(--taupe-dark);color:var(--text-primary)}
-.btn-mini.del:hover{background:#FBEAEA;border-color:var(--danger);color:var(--danger)}
+.btn-mini.edit:hover{background:var(--yellow-soft);border-color:var(--yellow-main);color:var(--yellow-dark)}
+.btn-mini.del:hover{background:var(--danger-bg);border-color:var(--danger);color:var(--danger)}
 .pagination{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:14px;color:var(--text-secondary)}
 .toast{
   position:fixed;
   bottom:24px;
   right:24px;
-  background:var(--text-primary);
-  color:#FFFDFB;
+  background:var(--red-hover);
+  color:#FEF08A;
+  border:1.5px solid var(--yellow-bright);
   padding:14px 20px;
   border-radius:var(--radius-md);
   font-size:14px;
-  font-weight:600;
-  box-shadow:0 10px 25px rgba(60,48,50,.22);
+  font-weight:700;
+  box-shadow:0 10px 25px rgba(153,27,27,.28);
   transform:translateY(100px);
   opacity:0;
   transition:all .25s ease;
@@ -372,8 +461,8 @@ tr:hover td{background:#FAF5F0}
 .login-wrap .field-group{margin-top:14px}
 .login-err{color:var(--danger);font-weight:700;font-size:14px;margin-top:12px;min-height:20px}
 
-@media (max-width:900px){.entry-grid{grid-template-columns:1fr 1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid{grid-template-columns:1fr}}
-@media (max-width:560px){.entry-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}.kpi-value{font-size:23px}}
+@media (max-width:960px){.entry-grid{grid-template-columns:1fr 1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.entry-grid{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}.kpi-value{font-size:22px}}
 </style>
 </head>
 <body>
@@ -402,7 +491,7 @@ tr:hover td{background:#FAF5F0}
         <div class="brand-badge">Rp</div>
         <div class="brand-text">
           <h1>Catatan Keuangan Gorengan</h1>
-          <p id="userName">Ringkasan untung, modal, dan penjualan harian usaha Anda</p>
+          <p id="userName">Pantau setoran titip, laku, dan untung/rugi setiap titik warung</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -417,110 +506,176 @@ tr:hover td{background:#FAF5F0}
   </header>
 
   <main class="container">
+    <!-- Kartu Input per Titik -->
     <section class="section">
       <div class="quick-entry-card">
         <div class="section-title" style="margin-bottom:4px;">
-          <span id="formTitle">Catat Hasil Jualan Hari Ini</span>
-          <span class="section-subtitle">Tersimpan aman di database online</span>
+          <span id="formTitle">Catat Setoran Titik Jualan</span>
+          <span class="section-subtitle">Tersimpan otomatis per titik warung</span>
         </div>
-        <form id="salesForm" class="entry-grid">
-          <div class="field-group">
-            <label for="inputTanggal">Tanggal Jualan</label>
-            <input type="date" id="inputTanggal" class="input-control" required />
-          </div>
-          <div class="field-group">
-            <label for="inputTerjual">Jumlah Gorengan Laku (biji)</label>
-            <div class="stepper-wrap">
-              <button type="button" class="btn-step" data-step="-10">-10</button>
-              <input type="number" id="inputTerjual" class="input-control" value="550" min="0" step="1" required style="text-align:center;" />
-              <button type="button" class="btn-step" data-step="10">+10</button>
+        <form id="salesForm">
+          <div class="entry-grid">
+            <div class="field-group">
+              <label for="inputTanggal">Tanggal</label>
+              <input type="date" id="inputTanggal" class="input-control" required />
+            </div>
+            <div class="field-group">
+              <label for="inputTitik">Pilih Titik / Warung</label>
+              <select id="inputTitik" class="input-control" required></select>
+            </div>
+            <div class="field-group">
+              <label for="inputTitip">Masuk / Drop (biji)</label>
+              <div class="stepper-wrap">
+                <button type="button" class="btn-step" data-target="inputTitip" data-step="-5">-5</button>
+                <input type="number" id="inputTitip" class="input-control" value="80" min="0" step="1" required style="text-align:center;" />
+                <button type="button" class="btn-step" data-target="inputTitip" data-step="5">+5</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="inputTerjual">Terjual / Laku (biji)</label>
+              <div class="stepper-wrap">
+                <button type="button" class="btn-step" data-target="inputTerjual" data-step="-5">-5</button>
+                <input type="number" id="inputTerjual" class="input-control" value="70" min="0" step="1" required style="text-align:center;" />
+                <button type="button" class="btn-step" data-target="inputTerjual" data-step="5">+5</button>
+              </div>
             </div>
           </div>
-          <div class="field-group">
-            <label>Perkiraan Untung Bersih</label>
-            <div class="live-preview-box"><span>Untung:</span><strong id="previewUntung">Rp350.000</strong></div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn btn-primary btn-save-large" id="btnSubmitForm">Simpan Catatan</button>
-            <button type="button" class="btn btn-save-large" id="btnCancelEdit" style="display:none;">Batal</button>
+
+          <div class="entry-bottom-row">
+            <div class="preview-group">
+              <div class="sisa-box">Sisa / Retur: <strong id="previewSisa">10 biji</strong></div>
+              <div class="live-preview-box"><span>Untung / Rugi Titik Ini:</span><strong id="previewUntung">Rp22.000</strong></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary btn-save-large" id="btnSubmitForm">Simpan Catatan</button>
+              <button type="button" class="btn btn-save-large" id="btnCancelEdit" style="display:none;">Batal</button>
+            </div>
           </div>
         </form>
+
+        <!-- Pengaturan Modal & Harga per Biji -->
         <div class="settings-bar">
-          <div>Aturan hitungan saat ini (ubah jika harga/modal berubah):</div>
+          <div>Hitungan otomatis modal bahan berdasarkan jumlah gorengan yang di-drop:</div>
           <div style="display:flex; flex-wrap:wrap; gap:16px;">
-            <label class="inline-setting">Harga per biji: <strong>Rp</strong>
+            <label class="inline-setting">Harga jual/biji: <strong>Rp</strong>
               <input type="number" id="settingHarga" value="1000" min="100" step="100" /></label>
-            <label class="inline-setting">Modal per hari: <strong>Rp</strong>
-              <input type="number" id="settingModal" value="200000" min="0" step="5000" /></label>
+            <label class="inline-setting">Modal produksi/biji: <strong>Rp</strong>
+              <input type="number" id="settingModalBiji" value="600" min="0" step="50" /></label>
+          </div>
+        </div>
+
+        <!-- Kelola Daftar Titik Warung -->
+        <div class="titik-bar">
+          <div class="titik-tags" id="titikTagsContainer"></div>
+          <div class="add-titik-form">
+            <input type="text" id="newTitikInput" placeholder="Nama titik baru (misal: Warung 9)" />
+            <button type="button" class="btn" id="btnAddTitik" style="height:34px;padding:0 12px;font-size:13px;">+ Tambah Titik</button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Filter -->
     <section class="section">
       <div class="filter-bar">
         <div class="pill-group" id="monthPills"></div>
-        <div>
+        <div class="filter-selects">
+          <select id="titikFilter" class="day-select" aria-label="Pilih Titik"></select>
           <select id="dayFilter" class="day-select" aria-label="Pilih Hari">
-            <option value="ALL">Semua Hari (Senin - Minggu)</option>
-            <option value="Senin">Khusus Hari Senin</option>
-            <option value="Selasa">Khusus Hari Selasa</option>
-            <option value="Rabu">Khusus Hari Rabu</option>
-            <option value="Kamis">Khusus Hari Kamis</option>
-            <option value="Jumat">Khusus Hari Jumat</option>
-            <option value="Sabtu">Khusus Hari Sabtu</option>
-            <option value="Minggu">Khusus Hari Minggu</option>
+            <option value="ALL">Semua Hari</option>
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
+            <option value="Sabtu">Sabtu</option>
+            <option value="Minggu">Minggu</option>
           </select>
         </div>
       </div>
     </section>
 
+    <!-- Kartu KPI -->
     <section class="section">
       <div class="kpi-grid">
-        <div class="kpi-card highlight"><div class="kpi-label">Total Untung Bersih</div><div class="kpi-value" id="kpiUntung">Rp0</div><div class="kpi-note" id="kpiUntungAvg">Rata-rata Rp0 / hari</div></div>
-        <div class="kpi-card"><div class="kpi-label">Total Uang Masuk (Omzet)</div><div class="kpi-value" id="kpiPemasukan">Rp0</div><div class="kpi-note" id="kpiMargin">Keuntungan bersih 0,0% dari omzet</div></div>
-        <div class="kpi-card"><div class="kpi-label">Total Modal Bahan</div><div class="kpi-value" id="kpiModal">Rp0</div><div class="kpi-note" id="kpiHari">Selama 0 hari berjualan</div></div>
-        <div class="kpi-card"><div class="kpi-label">Total Gorengan Terjual</div><div class="kpi-value" id="kpiTerjual">0 biji</div><div class="kpi-note" id="kpiTerjualAvg">Rata-rata 0 biji / hari</div></div>
+        <div class="kpi-card highlight"><div class="kpi-label">Total Untung / Rugi Bersih</div><div class="kpi-value" id="kpiUntung">Rp0</div><div class="kpi-note" id="kpiUntungAvg">Rata-rata Rp0 / setoran</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Uang Masuk (Omzet)</div><div class="kpi-value" id="kpiPemasukan">Rp0</div><div class="kpi-note" id="kpiModalInfo">Total modal produksi Rp0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Drop vs Laku</div><div class="kpi-value" id="kpiTerjual">0 / 0 biji</div><div class="kpi-note" id="kpiPersenLaku">Tingkat laku 0%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Sisa / Tidak Laku</div><div class="kpi-value" id="kpiSisa">0 biji</div><div class="kpi-note" id="kpiNilaiSisa">Nilai modal sisa Rp0</div></div>
       </div>
     </section>
 
+    <!-- Sorotan Titik -->
     <section class="section">
       <div class="insight-strip" id="insightStrip">
-        <span>Catatan: Minimal jualan <strong>200 biji/hari</strong> untuk balik modal.</span>
-        <span id="bestDayText">Belum ada data pada pilihan ini</span>
+        <span id="bestTitikText">Titik paling untung: <strong>-</strong></span>
+        <span id="worstTitikText">Titik sisa terbanyak: <strong>-</strong></span>
       </div>
     </section>
 
+    <!-- Ringkasan Rekap Per Titik & Grafik -->
     <section class="section">
       <div class="charts-grid">
         <div class="card-box">
-          <div class="card-header"><h3>Grafik Untung Harian</h3><p>Naik-turunnya keuntungan bersih setiap hari berjualan</p></div>
-          <div class="chart-wrapper"><canvas id="dailyChart"></canvas></div>
+          <div class="card-header">
+            <h3>Rekap Performa Per Titik / Warung</h3>
+            <p>Perbandingan masuk, laku, sisa, dan untung/rugi masing-masing titik</p>
+          </div>
+          <div class="table-responsive" style="max-height:290px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Titik / Warung</th>
+                  <th>Masuk</th>
+                  <th>Laku</th>
+                  <th>Sisa</th>
+                  <th>Untung / Rugi</th>
+                </tr>
+              </thead>
+              <tbody id="titikSummaryBody"></tbody>
+            </table>
+          </div>
         </div>
         <div class="card-box">
-          <div class="card-header"><h3>Perbandingan Per Bulan</h3><p>Total untung bersih dibanding modal tiap bulan</p></div>
-          <div class="chart-wrapper"><canvas id="monthlyChart"></canvas></div>
+          <div class="card-header">
+            <h3>Grafik Untung Per Titik</h3>
+            <p>Perbandingan keuntungan bersih antar lokasi jualan</p>
+          </div>
+          <div class="chart-wrapper"><canvas id="titikChart"></canvas></div>
         </div>
       </div>
     </section>
 
+    <!-- Tabel Buku Catatan Harian -->
     <section class="section">
       <div class="card-box">
         <div class="table-controls">
           <div>
-            <h3 style="font-size:17px; font-weight:700;">Buku Catatan Harian</h3>
-            <p style="font-size:13.5px; color:var(--text-secondary);">Klik "Ubah" jika ingin memperbaiki catatan tanggal tertentu</p>
+            <h3 style="font-size:17px; font-weight:700; color:var(--red-hover);">Rincian Catatan Setoran Titik</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary);">Klik "Ubah" untuk memperbaiki catatan titik atau tanggal tertentu</p>
           </div>
-          <input type="text" id="searchInput" class="search-input" placeholder="Cari tanggal atau hari (misal: Minggu)..." />
+          <input type="text" id="searchInput" class="search-input" placeholder="Cari nama warung, tanggal, atau hari..." />
         </div>
         <div class="table-responsive">
           <table>
-            <thead><tr><th>Tanggal</th><th>Hari</th><th>Laku (Biji)</th><th>Uang Masuk</th><th>Modal</th><th>Untung Bersih</th><th>Aksi</th></tr></thead>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Titik / Warung</th>
+                <th>Masuk (Drop)</th>
+                <th>Terjual</th>
+                <th>Sisa</th>
+                <th>Omzet</th>
+                <th>Modal</th>
+                <th>Untung / Rugi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
             <tbody id="tableBody"></tbody>
           </table>
         </div>
         <div class="pagination">
-          <span id="pageInfo">Menampilkan 0 - 0 dari 0 hari</span>
+          <span id="pageInfo">Menampilkan 0 - 0 dari 0 catatan</span>
           <div style="display:flex; gap:8px;">
             <button class="btn" id="btnPrevPage">Sebelumnya</button>
             <button class="btn" id="btnNextPage">Berikutnya</button>
@@ -540,16 +695,17 @@ const TABEL = 'penjualan_harian';
 let sb = null;
 try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch (e) {}
 
+const DEFAULT_TITIK = ['Warung 1', 'Warung 2', 'Warung 3', 'Warung 4', 'Warung 5', 'Warung 6', 'Warung 7', 'Warung 8'];
 let records = [];
-let settings = { harga: 1000, modal: 200000 };
+let settings = { harga: 1000, modalBiji: 600, daftarTitik: [...DEFAULT_TITIK] };
 let selectedMonth = 'ALL';
+let selectedTitik = 'ALL';
 let selectedDay = 'ALL';
 let searchQuery = '';
 let currentPage = 1;
-const rowsPerPage = 10;
-let editingDate = null;
-let dailyChartInstance = null;
-let monthlyChartInstance = null;
+const rowsPerPage = 12;
+let editingKey = null;
+let titikChartInstance = null;
 let daftar = false;
 
 const NAMA_HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -578,6 +734,7 @@ function showToast(msg) {
   setTimeout(() => el.classList.remove('show'), 2800);
 }
 
+// ===== Login =====
 function emailDari(hp) { return hp + '@nasabah-catatan.com'; }
 function terjemah(m) {
   m = (m || '').toLowerCase();
@@ -625,80 +782,162 @@ $('btnKeluar').addEventListener('click', async () => {
   tampilLogin();
 });
 
+// ===== Database =====
 function dariDb(r) {
-  const pemasukan = r.terjual * r.harga;
+  const titip = (r.titip !== null && r.titip !== undefined) ? Number(r.titip) : Number(r.terjual);
+  const terjual = Number(r.terjual);
+  const sisa = Math.max(0, titip - terjual);
+  const pemasukan = terjual * Number(r.harga);
   const modal = Number(r.modal);
-  return { tanggal: r.tanggal, hari: getNamaHari(r.tanggal), terjual: r.terjual, harga: r.harga, pemasukan, modal, untung: pemasukan - modal };
+  return {
+    tanggal: r.tanggal,
+    hari: getNamaHari(r.tanggal),
+    titik: r.titik || 'Warung 1',
+    titip,
+    terjual,
+    sisa,
+    harga: Number(r.harga),
+    pemasukan,
+    modal,
+    untung: pemasukan - modal
+  };
 }
 
 async function muatData() {
   let all = [], from = 0;
   const size = 1000;
   while (true) {
-    const r = await sb.from(TABEL).select('tanggal,terjual,harga,modal').order('tanggal', { ascending: true }).range(from, from + size - 1);
+    const r = await sb.from(TABEL).select('tanggal,titik,titip,terjual,harga,modal').order('tanggal', { ascending: true }).range(from, from + size - 1);
     if (r.error) throw r.error;
     all = all.concat(r.data);
     if (r.data.length < size) break;
     from += size;
   }
   records = all.map(dariDb);
-}
 
-async function upsertBanyak(rows) {
-  const map = new Map();
-  rows.forEach(r => map.set(r.tanggal, r));
-  const arr = [...map.values()];
-  for (let i = 0; i < arr.length; i += 500) {
-    const r = await sb.from(TABEL).upsert(arr.slice(i, i + 500), { onConflict: 'user_id,tanggal' });
-    if (r.error) throw r.error;
-  }
+  const setTitik = new Set(settings.daftarTitik);
+  records.forEach(r => { if (r.titik) setTitik.add(r.titik); });
+  settings.daftarTitik = Array.from(setTitik);
 }
 
 async function simpanPengaturan() {
-  try { await sb.auth.updateUser({ data: { harga: settings.harga, modal: settings.modal } }); } catch (e) {}
+  try {
+    await sb.auth.updateUser({
+      data: {
+        harga: settings.harga,
+        modalBiji: settings.modalBiji,
+        daftarTitik: settings.daftarTitik
+      }
+    });
+  } catch (e) {}
 }
 
 async function masukAplikasi(session) {
   const meta = session.user.user_metadata || {};
-  settings = { harga: meta.harga || 1000, modal: meta.modal !== undefined ? meta.modal : 200000 };
+  settings = {
+    harga: meta.harga || 1000,
+    modalBiji: meta.modalBiji !== undefined ? meta.modalBiji : 600,
+    daftarTitik: Array.isArray(meta.daftarTitik) && meta.daftarTitik.length > 0 ? meta.daftarTitik : [...DEFAULT_TITIK]
+  };
   $('settingHarga').value = settings.harga;
-  $('settingModal').value = settings.modal;
-  $('userName').textContent = meta.nama ? 'Halo, ' + meta.nama : 'Ringkasan untung, modal, dan penjualan harian usaha Anda';
+  $('settingModalBiji').value = settings.modalBiji;
+  $('userName').textContent = meta.nama ? 'Halo, ' + meta.nama + ' — Pantau tiap titik warung' : 'Pantau setoran titip, laku, dan untung/rugi setiap titik warung';
   $('viewLogin').hidden = true;
   $('viewApp').hidden = false;
-  selectedMonth = 'ALL'; selectedDay = 'ALL'; $('dayFilter').value = 'ALL'; currentPage = 1;
+  selectedMonth = 'ALL'; selectedTitik = 'ALL'; selectedDay = 'ALL';
+  $('dayFilter').value = 'ALL'; currentPage = 1;
+
   try { await muatData(); }
-  catch (e) { records = []; showToast('Tidak bisa memuat data. Periksa internet Anda.'); }
-  setDefaultNextDate();
+  catch (e) { records = []; showToast('Pastikan SQL update di Supabase sudah dijalankan.'); }
+
+  $('inputTanggal').value = isoDari(new Date());
+  renderTitikUI();
   updateLivePreview();
   renderAll();
 }
 
-function setDefaultNextDate() {
-  if (records.length === 0) { $('inputTanggal').value = isoDari(new Date()); return; }
-  const last = records[records.length - 1].tanggal;
-  const [y, m, d] = last.split('-').map(Number);
-  $('inputTanggal').value = isoDari(new Date(y, m - 1, d + 1));
+// ===== UI Daftar Titik / Warung =====
+function renderTitikUI() {
+  const inputSel = $('inputTitik');
+  const prevVal = inputSel.value;
+  inputSel.innerHTML = settings.daftarTitik.map(t => `<option value="${t}">${t}</option>`).join('');
+  if (settings.daftarTitik.includes(prevVal)) inputSel.value = prevVal;
+
+  const filterSel = $('titikFilter');
+  filterSel.innerHTML = `<option value="ALL">Semua Titik (${settings.daftarTitik.length} tempat)</option>` +
+    settings.daftarTitik.map(t => `<option value="${t}">${t}</option>`).join('');
+  filterSel.value = selectedTitik;
+
+  const tags = $('titikTagsContainer');
+  tags.innerHTML = `<span style="font-size:13px;font-weight:700;color:var(--red-hover);">Daftar Titik (${settings.daftarTitik.length}):</span>` +
+    settings.daftarTitik.map(t => `
+      <span class="titik-chip">
+        ${t}
+        <button type="button" title="Hapus titik dari daftar" onclick="hapusTitik('${t.replace(/'/g, "\\'")}')">&times;</button>
+      </span>
+    `).join('');
 }
 
+$('btnAddTitik').addEventListener('click', async () => {
+  const inp = $('newTitikInput');
+  const nama = inp.value.trim();
+  if (!nama) return;
+  if (settings.daftarTitik.some(t => t.toLowerCase() === nama.toLowerCase())) {
+    showToast('Nama titik tersebut sudah ada.');
+    return;
+  }
+  settings.daftarTitik.push(nama);
+  inp.value = '';
+  renderTitikUI();
+  $('inputTitik').value = nama;
+  await simpanPengaturan();
+  showToast(`Titik "${nama}" ditambahkan`);
+});
+
+window.hapusTitik = async function(nama) {
+  if (settings.daftarTitik.length <= 1) {
+    showToast('Minimal harus ada 1 titik jualan.');
+    return;
+  }
+  if (!confirm(`Hapus "${nama}" dari daftar pilihan titik? (Catatan lama tetap aman)`)) return;
+  settings.daftarTitik = settings.daftarTitik.filter(t => t !== nama);
+  if (selectedTitik === nama) selectedTitik = 'ALL';
+  renderTitikUI();
+  renderAll();
+  await simpanPengaturan();
+};
+
+// ===== Kalkulasi Real-time =====
 function updateLivePreview() {
-  const terjual = parseInt($('inputTerjual').value, 10) || 0;
+  const titip = parseInt($('inputTitip').value, 10) || 0;
+  let terjual = parseInt($('inputTerjual').value, 10) || 0;
+  if (terjual > titip) {
+    terjual = titip;
+    $('inputTerjual').value = titip;
+  }
+  const sisa = Math.max(0, titip - terjual);
   const harga = parseInt($('settingHarga').value, 10) || 1000;
-  const modal = parseInt($('settingModal').value, 10) || 0;
-  const untung = (terjual * harga) - modal;
+  const modalBiji = parseInt($('settingModalBiji').value, 10) || 0;
+
+  const modalTotal = titip * modalBiji;
+  const omzet = terjual * harga;
+  const untung = omzet - modalTotal;
+
+  $('previewSisa').textContent = `${sisa} biji`;
   const el = $('previewUntung');
   el.textContent = formatRupiah(untung);
-  el.style.color = untung >= 0 ? '#9E5460' : '#B84A4A';
+  el.style.color = untung >= 0 ? '#15803D' : '#B91C1C';
 }
 
 function getFilteredRecords() {
   return records.filter(r => {
     const bulanKey = r.tanggal.slice(0, 7);
     if (selectedMonth !== 'ALL' && bulanKey !== selectedMonth) return false;
+    if (selectedTitik !== 'ALL' && r.titik !== selectedTitik) return false;
     if (selectedDay !== 'ALL' && r.hari !== selectedDay) return false;
     if (searchQuery.trim() !== '') {
       const q = searchQuery.toLowerCase();
-      if (!formatTanggalIndo(r.tanggal).toLowerCase().includes(q) && !r.hari.toLowerCase().includes(q) && !r.tanggal.includes(q)) return false;
+      if (!r.titik.toLowerCase().includes(q) && !formatTanggalIndo(r.tanggal).toLowerCase().includes(q) && !r.hari.toLowerCase().includes(q) && !r.tanggal.includes(q)) return false;
     }
     return true;
   });
@@ -726,51 +965,72 @@ function renderKPIs(filtered) {
   const totalUntung = filtered.reduce((a, r) => a + r.untung, 0);
   const totalPemasukan = filtered.reduce((a, r) => a + r.pemasukan, 0);
   const totalModal = filtered.reduce((a, r) => a + r.modal, 0);
+  const totalTitip = filtered.reduce((a, r) => a + r.titip, 0);
   const totalTerjual = filtered.reduce((a, r) => a + r.terjual, 0);
+  const totalSisa = filtered.reduce((a, r) => a + r.sisa, 0);
   const count = filtered.length;
   const avgUntung = count ? totalUntung / count : 0;
-  const avgTerjual = count ? Math.round(totalTerjual / count) : 0;
-  const marginPct = totalPemasukan ? ((totalUntung / totalPemasukan) * 100).toFixed(1).replace('.', ',') : '0,0';
+  const persenLaku = totalTitip > 0 ? ((totalTerjual / totalTitip) * 100).toFixed(1).replace('.', ',') : '0,0';
+  const nilaiModalSisa = totalSisa * (settings.modalBiji || 600);
 
   $('kpiUntung').textContent = formatRupiah(totalUntung);
-  $('kpiUntungAvg').textContent = `Rata-rata ${formatRupiah(avgUntung)} / hari`;
+  $('kpiUntungAvg').textContent = `Rata-rata ${formatRupiah(avgUntung)} / setoran`;
   $('kpiPemasukan').textContent = formatRupiah(totalPemasukan);
-  $('kpiMargin').textContent = `Keuntungan bersih ${marginPct}% dari omzet`;
-  $('kpiModal').textContent = formatRupiah(totalModal);
-  $('kpiHari').textContent = `Selama ${count} hari berjualan`;
-  $('kpiTerjual').textContent = `${totalTerjual.toLocaleString('id-ID')} biji`;
-  $('kpiTerjualAvg').textContent = `Rata-rata ${avgTerjual.toLocaleString('id-ID')} biji / hari`;
-
-  const bep = settings.harga > 0 ? Math.ceil(settings.modal / settings.harga) : 0;
-  $('insightStrip').children[0].innerHTML = `Catatan: Minimal jualan <strong>${bep.toLocaleString('id-ID')} biji/hari</strong> untuk balik modal.`;
-  if (count > 0) {
-    const best = [...filtered].sort((a, b) => b.terjual - a.terjual)[0];
-    $('bestDayText').innerHTML = `Hari paling laris: <strong>${formatTanggalIndo(best.tanggal)} (${best.terjual} biji)</strong>`;
-  } else {
-    $('bestDayText').innerHTML = 'Belum ada data pada pilihan ini';
-  }
+  $('kpiModalInfo').textContent = `Total modal produksi ${formatRupiah(totalModal)}`;
+  $('kpiTerjual').textContent = `${totalTerjual.toLocaleString('id-ID')} / ${totalTitip.toLocaleString('id-ID')} biji`;
+  $('kpiPersenLaku').textContent = `Tingkat laku ${persenLaku}% dari drop`;
+  $('kpiSisa').textContent = `${totalSisa.toLocaleString('id-ID')} biji`;
+  $('kpiNilaiSisa').textContent = `Estimasi modal sisa ${formatRupiah(nilaiModalSisa)}`;
 }
 
-function renderCharts(filtered) {
-  const sorted = [...filtered].sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-  if (dailyChartInstance) dailyChartInstance.destroy();
-  dailyChartInstance = new Chart($('dailyChart').getContext('2d'), {
-    type: 'line',
+function renderTitikSummaryAndChart(filtered) {
+  const map = {};
+  settings.daftarTitik.forEach(t => {
+    map[t] = { titik: t, titip: 0, terjual: 0, sisa: 0, untung: 0 };
+  });
+  filtered.forEach(r => {
+    if (!map[r.titik]) map[r.titik] = { titik: r.titik, titip: 0, terjual: 0, sisa: 0, untung: 0 };
+    map[r.titik].titip += r.titip;
+    map[r.titik].terjual += r.terjual;
+    map[r.titik].sisa += r.sisa;
+    map[r.titik].untung += r.untung;
+  });
+
+  const list = Object.values(map);
+  const tbody = $('titikSummaryBody');
+  tbody.innerHTML = list.map(item => `
+    <tr>
+      <td><strong>${item.titik}</strong></td>
+      <td>${item.titip.toLocaleString('id-ID')}</td>
+      <td>${item.terjual.toLocaleString('id-ID')}</td>
+      <td><span class="badge-sisa ${item.sisa > 20 ? 'banyak' : ''}">${item.sisa.toLocaleString('id-ID')}</span></td>
+      <td class="${item.untung >= 0 ? 'text-profit' : 'text-loss'}">${formatRupiah(item.untung)}</td>
+    </tr>
+  `).join('');
+
+  const aktif = list.filter(x => x.titip > 0);
+  if (aktif.length > 0) {
+    const best = [...aktif].sort((a, b) => b.untung - a.untung)[0];
+    const worst = [...aktif].sort((a, b) => b.sisa - a.sisa)[0];
+    $('bestTitikText').innerHTML = `Titik paling untung: <strong>${best.titik} (${formatRupiah(best.untung)})</strong>`;
+    $('worstTitikText').innerHTML = `Sisa terbanyak: <strong>${worst.titik} (${worst.sisa} biji)</strong>`;
+  } else {
+    $('bestTitikText').innerHTML = `Titik paling untung: <strong>Belum ada data</strong>`;
+    $('worstTitikText').innerHTML = `Sisa terbanyak: <strong>-</strong>`;
+  }
+
+  if (titikChartInstance) titikChartInstance.destroy();
+  titikChartInstance = new Chart($('titikChart').getContext('2d'), {
+    type: 'bar',
     data: {
-      labels: sorted.map(r => formatTanggalIndo(r.tanggal)),
+      labels: list.map(x => x.titik),
       datasets: [{
-        label: 'Untung Bersih (Rp)',
-        data: sorted.map(r => r.untung),
-        borderColor: '#B96D79',
-        backgroundColor: 'rgba(185, 109, 121, 0.12)',
-        borderWidth: 2.5,
-        pointRadius: sorted.length > 40 ? 2 : 4,
-        pointHoverRadius: 6,
-        pointBackgroundColor: '#9E5460',
-        pointBorderColor: '#FFFDFB',
-        pointBorderWidth: 1.5,
-        fill: true,
-        tension: 0.25
+        label: 'Untung / Rugi (Rp)',
+        data: list.map(x => x.untung),
+        backgroundColor: list.map(x => x.untung >= 0 ? '#F59E0B' : '#DC2626'),
+        borderColor: list.map(x => x.untung >= 0 ? '#B45309' : '#991B1B'),
+        borderWidth: 1.5,
+        borderRadius: 6
       }]
     },
     options: {
@@ -779,55 +1039,22 @@ function renderCharts(filtered) {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: '#3C3032',
+          backgroundColor: '#991B1B',
+          titleColor: '#FEF08A',
           padding: 12,
-          titleFont: { family: 'Plus Jakarta Sans', size: 13 },
-          bodyFont: { family: 'Plus Jakarta Sans', size: 14, weight: 'bold' },
-          callbacks: { label: (c) => `Untung: ${formatRupiah(c.parsed.y)}` }
+          callbacks: { label: (c) => `Untung/Rugi: ${formatRupiah(c.parsed.y)}` }
         }
       },
       scales: {
-        x: { grid: { display: false }, ticks: { maxTicksLimit: 7, font: { family: 'Plus Jakarta Sans', size: 12 }, color: '#6F5E61' } },
-        y: { beginAtZero: true, grid: { color: '#EFE7DF' }, ticks: { font: { family: 'Plus Jakarta Sans', size: 12 }, color: '#6F5E61', callback: (v) => 'Rp' + (v / 1000) + ' rb' } }
-      }
-    }
-  });
-
-  const monthMap = {};
-  records.filter(r => selectedDay === 'ALL' || r.hari === selectedDay).forEach(r => {
-    const key = r.tanggal.slice(0, 7);
-    if (!monthMap[key]) monthMap[key] = { untung: 0, modal: 0 };
-    monthMap[key].untung += r.untung;
-    monthMap[key].modal += r.modal;
-  });
-  const monthKeys = Object.keys(monthMap).sort();
-  if (monthlyChartInstance) monthlyChartInstance.destroy();
-  monthlyChartInstance = new Chart($('monthlyChart').getContext('2d'), {
-    type: 'bar',
-    data: {
-      labels: monthKeys.map(k => { const [y, m] = k.split('-'); return NAMA_BULAN[m].slice(0, 3) + ' ' + y; }),
-      datasets: [
-        { label: 'Untung Bersih', data: monthKeys.map(k => monthMap[k].untung), backgroundColor: '#B96D79', borderRadius: 6 },
-        { label: 'Modal Bahan', data: monthKeys.map(k => monthMap[k].modal), backgroundColor: '#D8C6B8', borderRadius: 6 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { family: 'Plus Jakarta Sans', size: 13, weight: '600' }, color: '#3C3032', usePointStyle: true } },
-        tooltip: { backgroundColor: '#3C3032', padding: 12, callbacks: { label: (c) => `${c.dataset.label}: ${formatRupiah(c.parsed.y)}` } }
-      },
-      scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 12 }, color: '#6F5E61' } },
-        y: { stacked: true, grid: { color: '#EFE7DF' }, ticks: { font: { family: 'Plus Jakarta Sans', size: 12 }, color: '#6F5E61', callback: (v) => 'Rp' + (v / 1000000).toFixed(1) + ' jt' } }
+        x: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', size: 11.5 }, color: '#684646' } },
+        y: { grid: { color: '#F3DFC1' }, ticks: { font: { family: 'Plus Jakarta Sans', size: 11.5 }, color: '#684646', callback: (v) => 'Rp' + (v / 1000) + ' rb' } }
       }
     }
   });
 }
 
 function renderTable(filtered) {
-  const sortedDesc = [...filtered].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+  const sortedDesc = [...filtered].sort((a, b) => b.tanggal.localeCompare(a.tanggal) || a.titik.localeCompare(b.titik));
   const totalRows = sortedDesc.length;
   const totalPages = Math.max(1, Math.ceil(totalRows / rowsPerPage));
   if (currentPage > totalPages) currentPage = totalPages;
@@ -836,20 +1063,22 @@ function renderTable(filtered) {
   const tbody = $('tableBody');
 
   if (pageSlice.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-secondary);">Belum ada catatan pada filter ini.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-secondary);">Belum ada catatan pada filter ini.</td></tr>`;
   } else {
     tbody.innerHTML = pageSlice.map(r => `
       <tr>
-        <td><strong>${formatTanggalIndo(r.tanggal)}</strong></td>
-        <td><span class="badge-day">${r.hari}</span></td>
+        <td><strong>${formatTanggalIndo(r.tanggal)}</strong> <span style="font-size:12.5px;color:var(--text-muted);">(${r.hari})</span></td>
+        <td><span class="badge-titik">${r.titik}</span></td>
+        <td>${r.titip.toLocaleString('id-ID')} biji</td>
         <td>${r.terjual.toLocaleString('id-ID')} biji</td>
+        <td><span class="badge-sisa ${r.sisa > 15 ? 'banyak' : ''}">${r.sisa} biji</span></td>
         <td>${formatRupiah(r.pemasukan)}</td>
         <td>${formatRupiah(r.modal)}</td>
-        <td class="text-profit">${formatRupiah(r.untung)}</td>
+        <td class="${r.untung >= 0 ? 'text-profit' : 'text-loss'}">${formatRupiah(r.untung)}</td>
         <td>
           <div class="action-btns">
-            <button class="btn-mini edit" onclick="startEdit('${r.tanggal}')">Ubah</button>
-            <button class="btn-mini del" onclick="deleteRecord('${r.tanggal}')">Hapus</button>
+            <button class="btn-mini edit" onclick="startEdit('${r.tanggal}', '${r.titik.replace(/'/g, "\\'")}')">Ubah</button>
+            <button class="btn-mini del" onclick="deleteRecord('${r.tanggal}', '${r.titik.replace(/'/g, "\\'")}')">Hapus</button>
           </div>
         </td>
       </tr>
@@ -858,7 +1087,7 @@ function renderTable(filtered) {
 
   const showStart = totalRows === 0 ? 0 : startIdx + 1;
   const showEnd = Math.min(startIdx + rowsPerPage, totalRows);
-  $('pageInfo').textContent = `Menampilkan ${showStart} - ${showEnd} dari ${totalRows} hari`;
+  $('pageInfo').textContent = `Menampilkan ${showStart} - ${showEnd} dari ${totalRows} catatan`;
   $('btnPrevPage').disabled = currentPage <= 1;
   $('btnNextPage').disabled = currentPage >= totalPages;
 }
@@ -867,53 +1096,67 @@ function renderAll() {
   renderMonthPills();
   const filtered = getFilteredRecords();
   renderKPIs(filtered);
-  renderCharts(filtered);
+  renderTitikSummaryAndChart(filtered);
   renderTable(filtered);
 }
 
+// ===== Simpan, Ubah & Hapus Catatan =====
 $('salesForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const tanggal = $('inputTanggal').value;
-  const terjual = parseInt($('inputTerjual').value, 10) || 0;
+  const titik = $('inputTitik').value;
+  const titip = parseInt($('inputTitip').value, 10) || 0;
+  const terjual = Math.min(titip, parseInt($('inputTerjual').value, 10) || 0);
   const harga = parseInt($('settingHarga').value, 10) || 1000;
-  const modal = parseInt($('settingModal').value, 10) || 0;
+  const modalBiji = parseInt($('settingModalBiji').value, 10) || 0;
+  const modal = titip * modalBiji;
+
   const btn = $('btnSubmitForm');
   btn.disabled = true;
 
   try {
-    if (editingDate && editingDate !== tanggal) {
-      const delRes = await sb.from(TABEL).delete().eq('tanggal', editingDate);
+    if (editingKey && (editingKey.tanggal !== tanggal || editingKey.titik !== titik)) {
+      const delRes = await sb.from(TABEL).delete().eq('tanggal', editingKey.tanggal).eq('titik', editingKey.titik);
       if (delRes.error) throw delRes.error;
     }
 
-    const upRes = await sb.from(TABEL).upsert({ tanggal, terjual, harga, modal }, { onConflict: 'user_id,tanggal' });
+    const upRes = await sb.from(TABEL).upsert(
+      { tanggal, titik, titip, terjual, harga, modal },
+      { onConflict: 'user_id,tanggal,titik' }
+    );
     if (upRes.error) throw upRes.error;
 
     await muatData();
-    showToast(editingDate ? `Catatan tanggal ${formatTanggalIndo(tanggal)} diperbarui` : `Catatan tanggal ${formatTanggalIndo(tanggal)} berhasil disimpan`);
+    showToast(editingKey ? `Catatan ${titik} diperbarui` : `Setoran ${titik} berhasil disimpan`);
 
-    editingDate = null;
-    $('formTitle').textContent = 'Catat Hasil Jualan Hari Ini';
+    editingKey = null;
+    $('formTitle').textContent = 'Catat Setoran Titik Jualan';
     btn.textContent = 'Simpan Catatan';
     $('btnCancelEdit').style.display = 'none';
 
-    setDefaultNextDate();
+    const idx = settings.daftarTitik.indexOf(titik);
+    if (idx !== -1 && idx + 1 < settings.daftarTitik.length) {
+      $('inputTitik').value = settings.daftarTitik[idx + 1];
+    }
+
     updateLivePreview();
     renderAll();
   } catch (err) {
-    showToast('Gagal menyimpan ke database. Periksa koneksi internet.');
+    showToast('Gagal menyimpan. Pastikan SQL update di Supabase sudah dijalankan.');
   } finally {
     btn.disabled = false;
   }
 });
 
-window.startEdit = function(tanggal) {
-  const rec = records.find(r => r.tanggal === tanggal);
+window.startEdit = function(tanggal, titik) {
+  const rec = records.find(r => r.tanggal === tanggal && r.titik === titik);
   if (!rec) return;
-  editingDate = tanggal;
+  editingKey = { tanggal, titik };
   $('inputTanggal').value = rec.tanggal;
+  $('inputTitik').value = rec.titik;
+  $('inputTitip').value = rec.titip;
   $('inputTerjual').value = rec.terjual;
-  $('formTitle').textContent = `Ubah Catatan Tanggal ${formatTanggalIndo(tanggal)}`;
+  $('formTitle').textContent = `Ubah Catatan: ${titik} (${formatTanggalIndo(tanggal)})`;
   $('btnSubmitForm').textContent = 'Simpan Perubahan';
   $('btnCancelEdit').style.display = 'inline-flex';
   updateLivePreview();
@@ -921,23 +1164,21 @@ window.startEdit = function(tanggal) {
 };
 
 $('btnCancelEdit').addEventListener('click', () => {
-  editingDate = null;
-  $('formTitle').textContent = 'Catat Hasil Jualan Hari Ini';
+  editingKey = null;
+  $('formTitle').textContent = 'Catat Setoran Titik Jualan';
   $('btnSubmitForm').textContent = 'Simpan Catatan';
   $('btnCancelEdit').style.display = 'none';
-  setDefaultNextDate();
-  $('inputTerjual').value = 550;
   updateLivePreview();
 });
 
-window.deleteRecord = async function(tanggal) {
-  if (!confirm(`Hapus catatan tanggal ${formatTanggalIndo(tanggal)}?`)) return;
+window.deleteRecord = async function(tanggal, titik) {
+  if (!confirm(`Hapus catatan ${titik} pada tanggal ${formatTanggalIndo(tanggal)}?`)) return;
   try {
-    const res = await sb.from(TABEL).delete().eq('tanggal', tanggal);
+    const res = await sb.from(TABEL).delete().eq('tanggal', tanggal).eq('titik', titik);
     if (res.error) throw res.error;
     await muatData();
     renderAll();
-    showToast('Catatan telah dihapus dari database');
+    showToast('Catatan berhasil dihapus');
   } catch (err) {
     showToast('Gagal menghapus catatan.');
   }
@@ -946,12 +1187,14 @@ window.deleteRecord = async function(tanggal) {
 document.querySelectorAll('.btn-step').forEach(btn => {
   btn.addEventListener('click', () => {
     const step = parseInt(btn.getAttribute('data-step'), 10);
-    const input = $('inputTerjual');
+    const targetId = btn.getAttribute('data-target');
+    const input = $(targetId);
     input.value = Math.max(0, (parseInt(input.value, 10) || 0) + step);
     updateLivePreview();
   });
 });
 
+$('inputTitip').addEventListener('input', updateLivePreview);
 $('inputTerjual').addEventListener('input', updateLivePreview);
 
 $('settingHarga').addEventListener('change', async (e) => {
@@ -960,10 +1203,16 @@ $('settingHarga').addEventListener('change', async (e) => {
   await simpanPengaturan();
 });
 
-$('settingModal').addEventListener('change', async (e) => {
-  settings.modal = Math.max(0, parseInt(e.target.value, 10) || 0);
+$('settingModalBiji').addEventListener('change', async (e) => {
+  settings.modalBiji = Math.max(0, parseInt(e.target.value, 10) || 0);
   updateLivePreview();
   await simpanPengaturan();
+});
+
+$('titikFilter').addEventListener('change', (e) => {
+  selectedTitik = e.target.value;
+  currentPage = 1;
+  renderAll();
 });
 
 $('dayFilter').addEventListener('change', (e) => {
@@ -988,23 +1237,21 @@ $('btnNextPage').addEventListener('click', () => {
 });
 
 $('btnExportExcel').addEventListener('click', () => {
-  const sorted = [...records].sort((a, b) => a.tanggal.localeCompare(b.tanggal));
-  let running = 0;
-  const harianRows = sorted.map(r => {
-    running += r.untung;
-    return {
-      'Tanggal': r.tanggal,
-      'Hari': r.hari,
-      'Terjual (biji)': r.terjual,
-      'Pemasukan': r.pemasukan,
-      'Modal': r.modal,
-      'Untung': r.untung,
-      'Untung berjalan': running
-    };
-  });
+  const sorted = [...records].sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.titik.localeCompare(b.titik));
+  const rows = sorted.map(r => ({
+    'Tanggal': r.tanggal,
+    'Hari': r.hari,
+    'Titik / Warung': r.titik,
+    'Masuk / Drop (biji)': r.titip,
+    'Terjual (biji)': r.terjual,
+    'Sisa (biji)': r.sisa,
+    'Omzet': r.pemasukan,
+    'Modal': r.modal,
+    'Untung / Rugi': r.untung
+  }));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(harianRows), 'Harian');
-  XLSX.writeFile(wb, 'keuangan-gorengan-terbaru.xlsx');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Per_Titik');
+  XLSX.writeFile(wb, 'keuangan-gorengan-per-titik.xlsx');
   showToast('File Excel berhasil diunduh');
 });
 
@@ -1016,42 +1263,35 @@ $('excelUpload').addEventListener('change', (e) => {
     try {
       const data = new Uint8Array(evt.target.result);
       const workbook = XLSX.read(data, { type: 'array', cellDates: true });
-      const sheetName = workbook.SheetNames.includes('Harian') ? 'Harian' : workbook.SheetNames[0];
-      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName]);
+      const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
       const parsed = [];
 
       rows.forEach(row => {
         let rawDate = row['Tanggal'];
-        let isoDate = '';
-        if (rawDate instanceof Date) {
-          isoDate = isoDari(rawDate);
-        } else if (typeof rawDate === 'string' && rawDate.includes('-')) {
-          isoDate = rawDate.slice(0, 10);
-        }
+        let isoDate = rawDate instanceof Date ? isoDari(rawDate) : (typeof rawDate === 'string' && rawDate.includes('-') ? rawDate.slice(0, 10) : '');
+        const titik = String(row['Titik / Warung'] || row['Titik'] || 'Warung 1').trim();
         const terjual = Number(row['Terjual (biji)'] ?? row['Terjual'] ?? 0);
-        const modal = Number(row['Modal'] ?? settings.modal);
-        const pemasukan = Number(row['Pemasukan'] ?? (terjual * settings.harga));
-        const harga = terjual > 0 ? Math.round(pemasukan / terjual) : settings.harga;
+        const titip = Number(row['Masuk / Drop (biji)'] ?? row['Masuk'] ?? terjual);
+        const modal = Number(row['Modal'] ?? (titip * settings.modalBiji));
+        const harga = settings.harga;
 
         if (isoDate) {
-          parsed.push({ tanggal: isoDate, terjual, harga, modal });
+          parsed.push({ tanggal: isoDate, titik, titip, terjual, harga, modal });
         }
       });
 
       if (parsed.length > 0) {
-        await upsertBanyak(parsed);
+        const res = await sb.from(TABEL).upsert(parsed, { onConflict: 'user_id,tanggal,titik' });
+        if (res.error) throw res.error;
         await muatData();
-        selectedMonth = 'ALL';
-        selectedDay = 'ALL';
-        $('dayFilter').value = 'ALL';
-        setDefaultNextDate();
+        renderTitikUI();
         renderAll();
-        showToast(`Berhasil menggabungkan ${parsed.length} hari ke database`);
+        showToast(`Berhasil mengunggah ${parsed.length} catatan titik`);
       } else {
-        alert('Format kolom di file Excel tidak terbaca. Pastikan ada kolom Tanggal dan Terjual (biji).');
+        alert('Format kolom Excel tidak terbaca.');
       }
     } catch (err) {
-      alert('Gagal mengunggah data Excel ke database.');
+      alert('Gagal mengunggah Excel.');
     }
   };
   reader.readAsArrayBuffer(file);
@@ -1068,7 +1308,6 @@ $('excelUpload').addEventListener('change', (e) => {
   }
 })();
 
-// Pendaftaran Service Worker untuk Install di HP
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
